@@ -151,3 +151,42 @@ Most of this dependencies are really easy to satisfy this days, and most if not 
 
 **Q:  I want Solaris style Front Panel clock with the Globe and red hour/minute arrows white for seconds.**
 
+***
+
+## Possible problems and troubleshooting
+
+**Q: It appears I cannot shutdown, reboot, suspend or hybernate the system, what is wrong?** 
+ 
+*** 
+ 
+**Q: It appears that Qt applications are not picking up fontset changes. How can I solve this?** 
+ 
+*** 
+ 
+**Q: Some applications are missing titlebar and borders. I want to fix this.** 
+ 
+*** 
+ 
+**Q: I'm using compton/compton-ng in combination with NsCDE. Sometimes FvwmScript apps popup menus are not refreshing correctly.** 
+ 
+*** 
+ 
+**Q: ImageMagick and SVG (spotted on Debian): package libmagickcore-6.q16-6-extra should be deinstalled** 
+
+***
+
+## Tips and tricks
+
+**Q: What is window geometry management in NsCDE?**
+
+***
+
+## Misc
+
+**Q: Is NsCDE available in other languages?**
+
+**Q: I want to contribute localization. Where to start?**
+
+**Q: What is a Sandbox Mode?**
+
+
