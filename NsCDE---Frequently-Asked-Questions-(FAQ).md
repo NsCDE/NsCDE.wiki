@@ -4,6 +4,8 @@
 
 **A:** FVWM and general free software based reimplementation of Common Desktop Environment (CDE) ready made for everyday use. Retro look with features for tasks of the present day computing. In a way, serious manifestation of the alternative reality of the different desktop computing future.
 
+***
+
 **Q: Why NsCDE?**
 
 **A:** Because flat design, slow and featureless interfaces designed by mimicking big players and their "modern" flat touchpad style are really bad in every way:
@@ -14,6 +16,8 @@
 * Visual appearance without much choices for difference from the mainstream
 
 That said, NsCDE is on the screen of UNIX and Linux X11 display what is [brutalism](https://en.wikipedia.org/wiki/Brutalist_architecture) in the architecture. Harsh, megalitic, strong and functional - not for everyone's taste. NsCDE does not try to satisfy everyone and does not pretend to be what everybody wants and likes.
+
+***
 
 **Q: What are the system requirements to install and run NsCDE?**
 
@@ -40,3 +44,53 @@ Plus:
 
 Most of this dependencies are really easy to satisfy this days, and most if not all of the software can be polled from the package repositories of the operating systems used.
 
+***
+
+**Q: Installer throws errors about missing packages or Python modules**
+
+**A:** Read this messages, and then use your favorite package manager (yum, apt, dnf, pacman, pkg ...) to install this dependencies.
+
+***
+
+**Q: Why is NsCDE using it's own paths for configuration files of X resources, Stalonetray and Xsettingsd, Dunst ... ?**
+
+**A:** NsCDE provides this configuration files as templates. This files are partially or complitely managed by NsCDE Style Managers and applications. That said, all this files are in `$HOME/.NsCDE`, and overwriting of user's original configuration files for this programs is avoided. For whatever reason, user can choose not to use NsCDE provided configurations for one or more of this components, but it's own, which are then not managed by NsCDE.
+
+***
+
+## Configuration and customization
+
+**Q: How can I change default terminal emulator, file manager, editor and such?**
+
+**A:** During initial setup, most of this default applications are asked and set for the user. However some are not and there is a need for changing this. Editing $FVWM_USERDIR/NsCDE.conf and setting appropriate FVWM InfoStore variables, rereading (Restart FVWM) will do the job. Fore example:
+
+`InfoStoreAdd terminal mate-terminal`
+`InfoStoreAdd filemgr pcmanfm-qt`
+`InfoStoreAdd xeditor gvim`
+`InfoStoreAdd browser firefox`
+`InfoStoreAdd volumectrl pavucontrol-qt`
+`InfoStoreAdd xrandr arandr`
+`InfoStoreAdd calculator kcalc`
+
+***
+
+**Q: What is wsmcolored infostore variable?**
+
+**A:** Some versions of the NsCDE in 8-color theme mode have additional colorization around Workspace Manager. This is not very common, but those who used to work on such systems have a chance to turn this on. It is off by default.
+
+`InfoStoreAdd wsmcolored 1`
+
+***
+
+**Q: Window list font size is too big?**
+
+**A:** Middle mouse button click on the root window will pop up Window List. Fonts on this list can be controled by the InfoStore variables. Values are either "small", "medium" or "large".
+
+`InfoStoreAdd windowlist.fontsize large`
+`InfoStoreAdd windowlist.title.fontsize large`
+
+***
+
+**Q: How can I add new subpanels and/or panel columns of Front Panel?**
+
+**A:** New panels can be added by quickly double-clicking empty places above icons on the Front Panel (try twice or more time). This will pop up Subpanel Settings dialog, where one can configure subpanel on/off state, width and name. New Front Panel launcher columns can be added with "Front Panel Controls" antry on the front panel Window Options Menu (small left top button) and then choosing "Number of Launchers ..." submenu. There can be from 0 up to 20 columns (depending on screen resolution). Default is 10 - 5 on the each side of the Workspace Manager.
