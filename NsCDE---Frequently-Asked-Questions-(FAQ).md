@@ -64,12 +64,12 @@ Most of this dependencies are really easy to satisfy this days, and most if not 
 
 **A:** During initial setup, most of this default applications are asked and set for the user. However some are not and there is a need for changing this. Editing $FVWM_USERDIR/NsCDE.conf and setting appropriate FVWM InfoStore variables, rereading (Restart FVWM) will do the job. Fore example:
 
-`InfoStoreAdd terminal mate-terminal`
-`InfoStoreAdd filemgr pcmanfm-qt`
-`InfoStoreAdd xeditor gvim`
-`InfoStoreAdd browser firefox`
-`InfoStoreAdd volumectrl pavucontrol-qt`
-`InfoStoreAdd xrandr arandr`
+`InfoStoreAdd terminal mate-terminal`\
+`InfoStoreAdd filemgr pcmanfm-qt`\
+`InfoStoreAdd xeditor gvim`\
+`InfoStoreAdd browser firefox`\
+`InfoStoreAdd volumectrl pavucontrol-qt`\
+`InfoStoreAdd xrandr arandr`\
 `InfoStoreAdd calculator kcalc`
 
 ***
@@ -86,7 +86,7 @@ Most of this dependencies are really easy to satisfy this days, and most if not 
 
 **A:** Middle mouse button click on the root window will pop up Window List. Fonts on this list can be controled by the InfoStore variables. Values are either "small", "medium" or "large".
 
-`InfoStoreAdd windowlist.fontsize large`
+`InfoStoreAdd windowlist.fontsize large`\
 `InfoStoreAdd windowlist.title.fontsize large`
 
 ***
