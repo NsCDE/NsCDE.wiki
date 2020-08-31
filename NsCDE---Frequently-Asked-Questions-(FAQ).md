@@ -99,13 +99,19 @@ Most of this dependencies are really easy to satisfy this days, and most if not 
 
 **Q:  Can I change, move or add applets on the Front Panel?**
 
+**A:** Yes. Unlike static icons, applets cannot by copied from subpanel to the main panel. You must edit $FVWM_USERDIR/FrontPanel.actions. See section 7. 1. FrontPanel.actions of the NsCDE manual.
+
 ***
 
 **Q:  Subpanel width is too small and item names are exceeding space**
 
+**A:** Open Subpanel, select left and only titlebar button, and from Window Operations Menu choose "Subpanel Settings" and change the value of the "Subpanel Title List Width". Unfortunately, there is no dynamic or automatic way of determining this. Maybe in the future there will be such option for FvwmButtons(1) to have dynamic width and height according to text size.
+
 ***
 
 **Q:  Calendar applet and mail applet don't have any function when clicked**
+
+**A:** There are a great number of Mail and not so great number of calendar applications out there. NsCDE FVWM functions f_Calendar and f_CheckMail can be written by the user in $FVWM_USERDIR/NsCDE-Functions.local to call some applications. There are even useful examples of how to select mail or calendar inside of Thunderbird in initial example of $FVWM_USERDIR/NsCDE-Functions.local.
 
 ***
 
