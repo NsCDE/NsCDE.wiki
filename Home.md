@@ -1,1 +1,2 @@
-Welcome to the NsCDE wiki!
+Start here
+https://github.com/NsCDE/NsCDE/wiki/NsCDE
