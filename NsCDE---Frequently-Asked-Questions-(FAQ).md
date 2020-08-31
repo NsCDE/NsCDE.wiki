@@ -1,10 +1,10 @@
-Q: What is NsCDE
+**Q: What is NsCDE**
 
-A: FVWM and general free software based reimplementation of Common Desktop Environment (CDE) ready made for everyday use. Retro look with features for tasks of the present day computing. In a way, serious manifestation of the alternative reality of the different desktop computing future.
+**A:** FVWM and general free software based reimplementation of Common Desktop Environment (CDE) ready made for everyday use. Retro look with features for tasks of the present day computing. In a way, serious manifestation of the alternative reality of the different desktop computing future.
 
-Q: Why NsCDE
+**Q: Why NsCDE**
 
-A: Because flat design, slow and featureless interfaces designed by mimicking big players and their "modern" flat touchpad style are really bad in every way:
+**A:** Because flat design, slow and featureless interfaces designed by mimicking big players and their "modern" flat touchpad style are really bad in every way:
 * Usability
 * Features and Flexibility
 * Performanse and Speed
