@@ -95,6 +95,7 @@ Most of this dependencies are really easy to satisfy this days, and most if not 
 
 **A:** New panels can be added by quickly double-clicking empty places above icons on the Front Panel (try twice or more time). This will pop up Subpanel Settings dialog, where one can configure subpanel on/off state, width and name. New Front Panel launcher columns can be added with "Front Panel Controls" antry on the front panel Window Options Menu (small left top button) and then choosing "Number of Launchers ..." submenu. There can be from 0 up to 20 columns (depending on screen resolution). Default is 10 - 5 on the each side of the Workspace Manager.
 
+***
 
 **Q:  Can I change, move or add applets on the Front Panel?**
 
