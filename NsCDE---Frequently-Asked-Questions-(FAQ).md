@@ -94,3 +94,59 @@ Most of this dependencies are really easy to satisfy this days, and most if not 
 **Q: How can I add new subpanels and/or panel columns of Front Panel?**
 
 **A:** New panels can be added by quickly double-clicking empty places above icons on the Front Panel (try twice or more time). This will pop up Subpanel Settings dialog, where one can configure subpanel on/off state, width and name. New Front Panel launcher columns can be added with "Front Panel Controls" antry on the front panel Window Options Menu (small left top button) and then choosing "Number of Launchers ..." submenu. There can be from 0 up to 20 columns (depending on screen resolution). Default is 10 - 5 on the each side of the Workspace Manager.
+
+
+**Q:  Can I change, move or add applets on the Front Panel?**
+
+***
+
+**Q:  Subpanel width is too small and item names are exceeding space**
+
+***
+
+**Q:  Calendar applet and mail applet don't have any function when clicked**
+
+***
+
+**Q:  How can I change number of Workspaces and/or number of Pages?**
+
+***
+
+**Q:  Can I have setup with only Workspaces without Pages?**
+
+***
+
+**Q:  I want to have Pages, but I hate mouse on screen edge flipping page, how can I disable it?**
+
+***
+
+**Q:  How can I add or change default key bindings?**
+
+***
+
+**Q:  I have a need for higher DPI and font DPI, what should I configure and where for a best results?**
+
+***
+
+**Q:  How can I add application specific items in window menu (1st button on titlebar)?**
+
+***
+
+**Q:  How can I made custom color theme (palette) or font set?**
+
+***
+
+**Q:  How can I use wallpapers instead of colorized tiled backdrops?**
+
+***
+
+**Q:  What is the "Quick Menu" submenu in the Workspace menu?**
+
+***
+
+**Q:  I want to complitely disable graphical Local Pager on page or workspace change.**
+
+***
+
+**Q:  I want Solaris style Front Panel clock with the Globe and red hour/minute arrows white for seconds.**
+
