@@ -176,9 +176,14 @@ This will append "New Window" at the end of Window Operations Menu, but only on 
 
 **Q:  How can I made custom color theme (palette) or font set?**
 
+**A:** Custom color theme is CDE palette file: set of 8 base color definitions from which top, bottom and select offsets are calculated. This color definitions, "dp" files can be found at $NSCDE_ROOT/share/palettes, and custom created can be put in ~/.NsCDE/palettes. When palettes are there, they are present on the palette list in Color Style Manager. This is manual way of creating color theme or palette file. GUI method is to open Color Style Manager and select some existing color theme which is similar to wished look, select one by one of 8 base colors and then press Modify button right of the color samples to fine tune RGB and HSV values. The result can then be saved as default "Custom" name which is by default kind of no-name handler proposed (and this will overwrite any prior same named palette in user's ~/.NsCDE/palette/Custom.dp) or named by new name, saved and applied.\
+For font set the rules are the same: in Font Style Manager, if font lists are modified, the result can be saved as Custom, or some named font set. The result will end up in ~/.NsCDE/fontsets. Beware that editing fontset manually will apply changes only on FVWM parts of the visual applications, but this will not change ~/.gtkrc-2.0, ~/.config/gtk-3.0/settings.ini, ~/.config/qt5ct/qt5ct.conf, ~/.NsCDE/Dunst.conf, ~/.NsCDE/Xsettingsd.conf, ~/.NsCDE/Xdefaults.fontdefs and other custom resources.
+
 ***
 
 **Q:  How can I use wallpapers instead of colorized tiled backdrops?**
+
+**A:** Yes. Default set of photos can be downloaded from NsCDE-Photos repository, and this goes to $NSCDE_ROOT/share/photos, but custom photos can also be put in ~/.NsCDE/photos, where PNG files can be put manually or with "Add" button of the Backdrop Style Manager, when checkbox "Use photo or picture" is selected, which will change list above from tiled color-generated backdrops to photos. Selecting a photo is then per-workspace and is functioning in the same way as the backdrop, but this wallpapers are not pre-processed with theme colors like backdrops.
 
 ***
 
