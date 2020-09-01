@@ -189,20 +189,28 @@ For font set the rules are the same: in Font Style Manager, if font lists are mo
 
 **Q:  What is the "Quick Menu" submenu in the Workspace menu?**
 
+**A:** This is a simple entry and place holder for user to customize in ~/.NsCDE/NsCDE-Menus.local and make list of favorite, important or often used applications. In ~/.NsCDE/NsCDE-Menus.local almost ready made example of the m_QuickMenu menu is provided. Just uncomment it and edit to suit.
+
 ***
 
 **Q:  I want to complitely disable graphical Local Pager on page or workspace change.**
+
+**A:** InfoStoreAdd pageshowrootpager 0 in ~/.NsCDE/NsCDE.conf
 
 ***
 
 **Q:  I want Solaris style Front Panel clock with the Globe and red hour/minute arrows white for seconds.**
 
+**A:** See example on the 7.1 section of the NsCDE manual - third example.
+
 ***
 
 ## Possible problems and troubleshooting
 
-**Q: It appears I cannot shutdown, reboot, suspend or hybernate the system, what is wrong?** 
- 
+**Q: It appears I cannot shutdown, reboot, suspend or hybernate the system, what is wrong?**
+
+**A:** Every OS has various ways to make this tasks. Some of them require escalated system privileges and some don't for locally logged in users on the physical screen. For the former, sudo must be installed and properly configured to allow passwordless action for the nscde ACPI wrapper. See section of the 4.15 of NsCDE manual for details, and /opt/NsCDE/share/doc/examples/sudo/.
+
 *** 
  
 **Q: It appears that Qt applications are not picking up fontset changes. How can I solve this?** 
