@@ -146,11 +146,31 @@ NsCDE will remove related menus, Occupy Page helper dialog, adjust function of t
 
 **Q:  I have a need for higher DPI and font DPI, what should I configure and where for a best results?**
 
-**A:** For the best results
+**A:** There are two things we must distinguis here: screen DPI (xrandr --dpi X) and font DPI. While you can put "xrandr --dpi XXX" anywhere in your startup files, or conviniently in the ~/.NsCDE/Xset.conf to achieve better behaviour of some widgets and programs, font DPI is handled in a different way.\
+You must use XFT_USE_DPI in your ~/.NsCDE/NsCDE.conf and set it to values of 96, 120, 144, or 192.
+Values are:
+
+* DPI 96 is 100% zoom
+* DPI 120 is 125%
+* DPI 144 is 150%
+* DPI 192 is 200%
+
+This are supported values. Default DPI is prevailing 96 DPI. When this environment variable is set, NsCDE will calculate and add some padding to font sizes, so using Font Style Manager under larger than 96DPI screen immediately after relogin and setting the font should automatically make font bigger and more readable on GTK (and sometimes QT without additional effort, see below), and as much as it is possible in the FvwmScript based apps without breaking their unflexible fixed nature. Some breakage in FvwmScript is still possible, specially under localized layout, and this is then subject of tuning in the future releases.
 
 ***
 
 **Q:  How can I add application specific items in window menu (1st button on titlebar)?**
+
+**A:** You may have noticed that most of the terminal applications have this additional "Wide Terminal" entry at the end of the Window Operations Menu. Window Operations Menu can be customized to add additional entries depending on the application which calls this menu with the first titlebar button. System wide configuration can be observed in the $NSCDE_ROOT/config/AppMenus.conf. File in the same format may be created as ~/.NsCDE/AppMenus.conf. The syntax is:
+
+`WindowName,WindowResourceName,Visible Title,Action`
+
+For example:
+
+`Gcolor2,gcolor2,New Window,Exec exec gcolor2`
+
+This will append "New Window" at the end of Window Operations Menu, but only on the windows of the gcolor2 tool.
+
 
 ***
 
