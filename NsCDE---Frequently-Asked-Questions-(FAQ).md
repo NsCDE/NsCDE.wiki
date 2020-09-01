@@ -239,7 +239,11 @@ For font set the rules are the same: in Font Style Manager, if font lists are mo
 
 **Q: Is NsCDE available in other languages?**
 
+**A:** NsCDE got at some late release candidate period, localization of FvwmScript applications, menus and other components has been implemented. There is croatian localizaction as the first one. Other translations can be easly made. See next question.
+
 **Q: I want to contribute localization. Where to start?**
+
+**A:** This can be made by going into $NSCDE_ROOT/share/locale/ and copying "hr" into <otherlanguage>. After that, all msgstr lines should be replaced with translations of msgid lines in english, and checking how this looks on the interface. See README.localization file which comes with NsCDE for details.
 
 **Q: What is a Sandbox Mode?**
 
