@@ -117,21 +117,36 @@ Most of this dependencies are really easy to satisfy this days, and most if not 
 
 **Q:  How can I change number of Workspaces and/or number of Pages?**
 
+**A:** By using Workspaces and Pages Manager. It is available with
+
+* Middle mouse button click on Workspace Manager in the middle of the Front Panel (turn off Num Lock for click to work!)
+* On the Desktop Settings Subpanel (7) of the Front Panel.
+* Workspace Menu -> Applications -> NsCDE menu
+
 ***
 
 **Q:  Can I have setup with only Workspaces without Pages?**
+
+**A:** In the Workspaces and Pages Manager put number of vertical and horizontal pages to 1. This will disable FVWM pages complitely and
+NsCDE will remove related menus, Occupy Page helper dialog, adjust function of their icon to show global pager of workspaces etc.
 
 ***
 
 **Q:  I want to have Pages, but I hate mouse on screen edge flipping page, how can I disable it?**
 
+**A:** Open Style Manager (7th button on the Front Panel), open Window Style Manager, choose configuration section Page Edges, and then choose "Disable Page Change On Screen Edge" and press OK to reload and apply new configuration.
+
 ***
 
 **Q:  How can I add or change default key bindings?**
 
+**A:** By editing your $FVWM_USERDIR/NsCDE-Keybindings.local. Here, you can put your own keybinding definitions, clear existing with "-" and override them. See fvwm(1) "Mouse, Key & Stroke Bindings" section.
+
 ***
 
 **Q:  I have a need for higher DPI and font DPI, what should I configure and where for a best results?**
+
+**A:** For the best results
 
 ***
 
