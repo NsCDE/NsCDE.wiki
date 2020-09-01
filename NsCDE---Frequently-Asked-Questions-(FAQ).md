@@ -213,25 +213,40 @@ For font set the rules are the same: in Font Style Manager, if font lists are mo
 
 *** 
  
-**Q: It appears that Qt applications are not picking up fontset changes. How can I solve this?** 
- 
+**Q: It appears that Qt applications are not picking up fontset changes. How can I solve this?**
+
+**A:** Yes. Even when Color Style Manager puts GTK2 engine in ~/.config/Trolltech.conf for Qt4 and in ~/.config/qt5ct/qt5ct.conf for Qt5, color part of the theme is applied, but for font working, you must (often) sart qtconfig and/or qt5ct and press Apply button for already present entries in the Fonts tab. This will make a pause of 3-4 seconds, and then all already started and all newly started Qt applications will dinamically apply new font.
+
 *** 
  
-**Q: Some applications are missing titlebar and borders. I want to fix this.** 
+**Q: Some applications are missing titlebar and borders. I want to fix this.**
+
+**A:** With standard FVWM Style overrides this can be in 99% situations overriden and applications forced to behave as user wants. However, there are some GNOME people with ideas about so called "client side decorations" this applications are giving hints to FVWM that they don't need titlebar, handles and borders, and generally appear unmanaged. Their interior controls are poor, and overal visual look and functionality usually heavily crippled.\
+Luckily, [this guy, PCMan](https://github.com/PCMan/gtk3-nocsd) wrote small override library which is forcing GTK library to get back with CSD and request normal behaviour. Package gtk3-nocsd is even available on Debian and some other distributions to fix this. Read package instructions and apply this if you must use some of this applications seriously.
  
 *** 
  
 **Q: I'm using compton/compton-ng in combination with NsCDE. Sometimes FvwmScript apps popup menus are not refreshing correctly.** 
+
+**A:** Edit your ~/.NsCDE/NsCDE.conf and put or uncomment
+
+SetEnv NSCDE_REDRAW_WORKAROUND 1
+
+Logout and login again.
  
 *** 
  
 **Q: ImageMagick and SVG (spotted on Debian): package libmagickcore-6.q16-6-extra should be deinstalled** 
+
+**A:** While generating SVG menus,fvwm-menu-desktop will pick icons from /usr/share/applications/*.desktop files. On many SVG files it will call ImageMagick convert tool. This can block and hang on CPU forever, or until killed.
 
 ***
 
 ## Tips and tricks
 
 **Q: What is window geometry management in NsCDE?**
+
+**A:** This is NsCDE only feature (as I'm aware) of manually saving some window's size and position for initial presentation on the page or workspace, but only if window of the same X class and resource is not already present on the page. With Window Operations Menu this dialog is called with "Save Geometry ..." or by pressing Meta+F6 while pointer and focus are on some window. This dialog will allow user to fine tune class and resource name, X and Y position, width and height (which are picked from the current defaults) before saving this properties. If window has already existing properties saved from before, they will be present to the user. Clearing with Clear button and saving empty fields will erase static geometry parameters for that particular application or window. Geometry parameters are dependent on screen resolution. This means if screen resolution changes, all windows parameters must be set from scratch for this new visual conditions. Going back to old resolution (for example local notebook screen vs external display of higher resolution) will again recognize window properties for this resolution. This properties are saved in user's ~/.NsCDE/GeoDB.ini, and can be edited manually with some caution.
 
 ***
 
@@ -247,4 +262,5 @@ For font set the rules are the same: in Font Style Manager, if font lists are mo
 
 **Q: What is a Sandbox Mode?**
 
-
+**A:** Sandbox Mode is FVWM InfoStore variable "InfoStoreAdd sandboxmode 1" in ~/.NsCDE/NsCDE.conf. This variable changes a lot. No workspaces or pages are provided, there is not much (if any) FvwmScript applications and features, no Front Panel, reduced Workspace Menu and almost no FVWM modules.\
+This mode of working is intended for nested X servers like Xephyr, VNC or Spice connections to the one-application only isolated and virtualized environment, where security by virtualization and isolation is in place. Applications in this mode are usually borderless and have only title bar. On the other hand, X servers or other presentation clients on the host can be with only borders and handles, but without title bar. In that way, we get seamless complete NsCDE and FVWM window with parts of decorations inside nested server and virtual machine, and parts of the outside decorations on the host.
