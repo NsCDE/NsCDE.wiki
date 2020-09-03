@@ -46,6 +46,18 @@ Most of this dependencies are really easy to satisfy this days, and most if not 
 
 ***
 
+**Q: Installer.ksh has a great amount of options. I have regular Linux system with non-patched FVWM 2.6.{7,8,9} how can I install NsCDE?**
+
+**A:** Unpack release, or clone branch with git, enter NsCDE installation directory and run as root:\
+
+`# ./Installer.ksh -w -n -i`
+
+For upgrades, the calling procedure is:
+
+`# ./Installer.ksh -w -n -u`
+
+***
+
 **Q: Installer throws errors about missing packages or Python modules**
 
 **A:** Read this messages, and then use your favorite package manager (yum, apt, dnf, pacman, pkg ...) to install this dependencies.
