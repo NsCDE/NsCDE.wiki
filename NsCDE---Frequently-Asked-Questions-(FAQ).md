@@ -56,6 +56,8 @@ For upgrades, the calling procedure is:
 
 `# ./Installer.ksh -w -n -u`
 
+You don't need to uninstall old version when upgrading. Calling Installer.ksh with "-u" (see above) will do the job, and no garbage will be produced. It will be like a clean installation.
+
 ***
 
 **Q: Installer throws errors about missing packages or Python modules**
@@ -67,6 +69,18 @@ For upgrades, the calling procedure is:
 **Q: Why is NsCDE using it's own paths for configuration files of X resources, Stalonetray and Xsettingsd, Dunst ... ?**
 
 **A:** NsCDE provides this configuration files as templates. This files are partially or complitely managed by NsCDE Style Managers and applications. That said, all this files are in `$HOME/.NsCDE`, and overwriting of user's original configuration files for this programs is avoided. For whatever reason, user can choose not to use NsCDE provided configurations for one or more of this components, but it's own, which are then not managed by NsCDE.
+
+***
+
+**Q: I'm a bit concerned about running Installer.ksh. What does it do to my system?**
+
+**A:** Installer is very modest and careful. It is doing this:
+
+* Installs NsCDE into /opt/NsCDE, or where you told it with optional "-p" argument, or additionally with "-D" for packaging.
+* Puts "nscde.desktop" txt/ini file definition into /usr/share/xsessions (on some systems like BSD, this is /usr/local/share/xsessions) for your display manager to be aware of it.
+* Makes symbolic link to theme icon in /usr/local/share/icons called "NsCDE".
+
+Uninstall procedure of the Installer.ksh will remove main installation directory, as well as xsession file and symlink. You can do it also manually.
 
 ***
 
@@ -280,3 +294,11 @@ Logout and login again.
 
 **A:** Sandbox Mode is FVWM InfoStore variable "InfoStoreAdd sandboxmode 1" in ~/.NsCDE/NsCDE.conf. This variable changes a lot. No workspaces or pages are provided, there is not much (if any) FvwmScript applications and features, no Front Panel, reduced Workspace Menu and almost no FVWM modules.\
 This mode of working is intended for nested X servers like Xephyr, VNC or Spice connections to the one-application only isolated and virtualized environment, where security by virtualization and isolation is in place. Applications in this mode are usually borderless and have only title bar. On the other hand, X servers or other presentation clients on the host can be with only borders and handles, but without title bar. In that way, we get seamless complete NsCDE and FVWM window with parts of decorations inside nested server and virtual machine, and parts of the outside decorations on the host.
+
+***
+
+**Q: I want to make a package for my Linux distro or unix-like system. How can I make staged installation into for example /home/build/tmp**
+
+**A:** By using "-D" flag of the Installer.ksh. This flag works only in non-interactive installation mode, which is reasonable for automatic building systems. An example:
+
+`./Installer.ksh -D /home/build/root/nscde_package_root -w -n -i`
