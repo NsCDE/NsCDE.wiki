@@ -1,4 +1,4 @@
-# Here is the place for FAQ, advices, tips and tricks about NsCDE
+# FAQ, advices, tips and tricks about NsCDE ...
 
 ## * [FAQ](https://github.com/NsCDE/NsCDE/wiki/NsCDE---Frequently-Asked-Questions-(FAQ))
 ## * Custom Functions
