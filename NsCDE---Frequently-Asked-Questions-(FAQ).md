@@ -84,6 +84,32 @@ Uninstall procedure of the Installer.ksh will remove main installation directory
 
 ***
 
+**Q: I'm trying to install NsCDE on OpenIndiana Illumos, but even Installer.ksh cannot start.**
+
+**A:** You will have to compile FVWM, ksh, xdotool, PyQt5 and optionally dunst, and xsettingsd. With IPS packaging system pkg command, you will have to install stalonetray, Python 3 (3.5 currently) module dependencies, imagemagick and the rese as usual.
+
+* Set IPS packaging system to look for development packages: `pkg set-publisher -p http://pkg.openindiana.org/sfe-encumbered`
+
+* Install build environment: `pkg install pkg://openindiana.org/metapackages/build-essential`
+
+* Then, you need to compile Korn Shell. OpenIndiana's /bin/ksh is currently bugg and will segfault on any more serious script run, hang and rape CPU. With pkg(1) install meson build tool as requirement first. In /usr/bin move "ksh" into "ksh.orig" and place freshly compiled one in it's place. You will find Korn Shell here: https://github.com/att/ast/releases/download/2020.0.0/ksh-2020.0.0.tar.gz
+
+* Then, install "scons" build system with pkg(1). You will need this for xsettingsd. When xsettingsd is compiled, there is no installation. You need to copy xsettingsd and dump_xsettings into /opt/local/bin and man pages in /opt/local/share/man/man1 or wherever you prefer. Just be sure you have that bin path in your X user's $HOME/.profile defined in a row with other paths on the system.
+
+* [Dunst](https://github.com/dunst-project/dunst/archive/v1.5.0.tar.gz) installation is pretty much simple. Just edit config.mk and run make install.
+
+* For PyQt5 install library/qt5 with pkg(1). PyQt5 can be obtained with `pip3.5 install PyQt5` - this will take a long time to compile all dependencies and C++ code.
+
+* Compile and install [xdotool](https://github.com/jordansissel/xdotool/releases).
+
+* Finally, compile [FVWM or FVWM3](https://github.com/fvwmorg) and install. Notice: if you are using FVWM 2.6.X, you should apply NsCDE patches for FvwmButtons(1) and FvwmScript(1) (see src/FvwmButtons_sunkraise_windowname_unified.patch and src/FvwmScript_XC_left_ptr.patch in NsCDE installation unpacekd directory) because LD_PRELOAD will not work in mixed 32 and 64 bit environment existing on SunOS 5.11 based systems. Even with LD_PRELOAD_32 and LD_PRELOAD_64 pointing to the different libraries, system will make warnings about unsecure library paths often. If you are using FVWM3, there is no worries about that.
+
+* Make sure you have the usual essentials installed like xterm, stalonetray etc.
+
+After that, you should be able to install NsCDE. Front panel clock and colorpicker help binaries for "i86pc" are provided with post-1.0rc28 NsCDE. but it is also easy to compile them. Log in at OpenIndiana Lightdm Display Manager by choosing "NsCDE" as a session (upper right corner) and start initial setup. At the end, you finally made SunOS great again (tm). :-)
+
+***
+
 ## Configuration and customization
 
 **Q: How can I change default terminal emulator, file manager, editor and such?**
