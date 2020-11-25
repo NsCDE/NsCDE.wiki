@@ -123,6 +123,12 @@ After that, you should be able to install NsCDE. Front panel clock and colorpick
 
 ***
 
+**Q: On NetBSD, I cannot get application menus to be visible on Workspace Menu. What is wrong?**
+
+**A:** Desktop menu generator fvwm-menu-desktop(1) expects /etc/xdg/menus hardcoded. However, on NetBSD, most of the installed software goes to /etc/pkg hierarcky. It is ok to change fvwm-menu-desktop(1) path, but this can be overwritten by the fvwm package update. The best approach would be to symlink /usr/pkg/etc/xdg as /etc/xdg.
+
+***
+
 ## Configuration and customization
 
 **Q: How can I change default terminal emulator, file manager, editor and such?**
