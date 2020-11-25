@@ -106,7 +106,20 @@ Uninstall procedure of the Installer.ksh will remove main installation directory
 
 * Make sure you have the usual essentials installed like xterm, stalonetray etc.
 
-After that, you should be able to install NsCDE. Front panel clock and colorpicker help binaries for "i86pc" are provided with post-1.0rc28 NsCDE. but it is also easy to compile them. Log in at OpenIndiana Lightdm Display Manager by choosing "NsCDE" as a session (upper right corner) and start initial setup. At the end, you finally made SunOS great again (tm). :-)
+* Shutdown/Suspend/Reboot: Add this to your /etc/security/exec_xattr:
+
+`Power Off On Suspend:suser:cmd:::/usr/sbin/shutdown:uid=0`
+`Power Off On Suspend:suser:cmd:::/usr/bin/sys-suspend:uid=0`
+
+* Shutdown/Suspend/Reboot: Add this to your /etc/security/prof_attr:
+
+`Power Off On Suspend:::User power off reboot and suspend:help=NoHelp.help`
+
+* Shutdown/Suspend/Reboot: Add this to your /etc/user_attr and replace "youruser" with your login name:
+
+`youruser::::type=normal;profiles=Power Off On Suspend;auths=solaris.system.power.*;roles=root`
+
+After that, you should be able to install NsCDE. Front panel clock and colorpicker help binaries for "i86pc" are provided with post-1.0rc28 NsCDE. but it is also easy to compile them. Log in at OpenIndiana Lightdm Display Manager by choosing "NsCDE" as a session (upper right corner) and start initial setup. At the end of all this, you have finally made SunOS great again (tm). :-)
 
 ***
 
