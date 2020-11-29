@@ -141,7 +141,7 @@ After that, you should be able to install NsCDE. Front panel clock and colorpick
 
 ***
 
-**Q:** Are there any special requirements on non-Linux systems for installation?
+**Q: Are there any special requirements on non-Linux systems for installation?**
 
 **A:** Installer.ksh will warn you. Basically, you need "gsed" or GNU sed package. It is available on all FreeBSD, OpenBSD, NetBSD, DragonFly BSD and OpenIndiana Illumos systems. On NetBSD you need GNU coreutils tail (gtail) command if you are using FVWM3 and "Watch Errors" menu item.
 
