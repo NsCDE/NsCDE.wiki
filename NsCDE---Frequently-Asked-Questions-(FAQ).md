@@ -127,13 +127,19 @@ After that, you should be able to install NsCDE. Front panel clock and colorpick
 
 **A:** Desktop menu generator fvwm-menu-desktop(1) expects /etc/xdg/menus hardcoded. However, on NetBSD, most of the installed software goes to /etc/pkg hierarcky. It is ok to change fvwm-menu-desktop(1) path in that python program, but this can be overwritten by the fvwm package update. The best approach would be to simply create empty /etc/xdg/menus directory. This will save fvwm-menu-desktop from error, and the rest of paths in XDG_DATA_DIRS as (re)defined by NsCDE will be processed.
 
+***
+
 **Q: On NetBSD there is system default Korn shell. Can it be used with NsCDE?**
 
 **A:** No. This is actually pdksh, not ATT ksh93. Even ast-ksh from NetBSD 9.0/9.1 package has some issues (piped calls from FvwmScript segfaulting silently, Font Style Manager not working ...). You will need to download Korn shell, compile it and install in some appropriate way like /usr/local/bin. Make sure it is named "ksh93" or it is symlinked to that name, and /usr/local/bin in $PATH prior to starting NsCDE.
 
+***
+
 **Q: On OpenBSD there is system default Korn shell. Can it be used with NsCDE?**
 
 **A:** No. This is actually pdksh, not ATT ksh93. Do `pkg_add ksh93` that one is the real and ok.
+
+***
 
 **Q:** Are there any special requirements on non-Linux systems for installation?
 
