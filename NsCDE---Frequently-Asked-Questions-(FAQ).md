@@ -17,7 +17,7 @@
 
 That said, NsCDE is on the screen of UNIX and Linux X11 display what is [brutalism](https://en.wikipedia.org/wiki/Brutalist_architecture) in the architecture. Harsh, megalitic, strong and functional - not for everyone's taste. NsCDE does not try to satisfy everyone and does not pretend to be what everybody wants and likes.
 
-***
+## Installation
 
 **Q: What are the system requirements to install and run NsCDE?**
 
