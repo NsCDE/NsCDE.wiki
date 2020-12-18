@@ -143,7 +143,33 @@ After that, you should be able to install NsCDE. Front panel clock and colorpick
 
 **Q: Are there any special requirements on non-Linux systems for installation?**
 
-**A:** Installer.ksh will warn you. Basically, you need "gsed" or GNU sed package. It is available on all FreeBSD, OpenBSD, NetBSD, DragonFly BSD and OpenIndiana Illumos systems. On NetBSD you need GNU coreutils tail (gtail) command if you are using FVWM3 and "Watch Errors" menu item.
+**A:** Installer.ksh will warn you. Basically, you need "gsed" or GNU sed package. It is available on all FreeBSD, OpenBSD, NetBSD, DragonFly BSD and OpenIndiana Illumos systems. On NetBSD you need GNU coreutils tail (gtail) command if you are using FVWM3 and "Watch Errors" menu item. On FreeBSD and DragonFly BSD, python3-3 meta-package must be installed, while on NetBSD, symlink to Python3 called "python3" must be present in $PATH.
+
+This are some of the observed depenencies on non-Linux systems which must be satisfied for NsCDE to install and work:
+
+* NetBSD:
+   * Korn Shell must be built from source, pdksh is not ksh, and pkgsrc port version of real ksh is broken and core dumps
+   * xsettingsd daemon is not in ports, and must be built from source
+   * Package dependencies: fvwm py37-qt5, py37-yaml, py37-psutil, ImageMagick, xdotool, dunst, stalonetray, goodies: gkrellm, qt5ct, dejavu-ttf, sudo, gsed
+   * Depending on display manager used or not used, $HOME/.xsession or $HOME/.xinitrc must be used to exec NsCDE. If sddm or some similar modern display manager is used with NsCDE xsession file installed, this will not be necessary.
+   * Note: NetBSD is missing Qt5 style plugins package which contains GTK2 Qt5 engine. Qt5 applications will not be integrated in NsCDE color theme.
+Good luck in compiling that ...
+
+* OpenBSD:
+   * fvwm must be compiled from source. Either fvwm3 (together with libbson) or fvwm2. The version of fvwm2 which is coming with OpenBSD is from the roman times, and the one from package collections is too old for NsCDE too. Minimal supported version of fvwm2 is 2.6.7 or fvwm3 1.0.2.
+   * Package dependencies: fvwm py3-qt5, py3-yaml, py3-psutil, ImageMagick, xdotool, dunst, stalonetray, qt5styleplugins, ksh93, sudo, gsed
+   * If default OpenBSD xenodm display manager is used, $HOME/.xsession or $HOME/.xinitrc must be used to exec NsCDE. If sddm or some similar modern display manager is used with NsCDE xsession file installed, this will not be necessary.
+
+* FreeBSD:
+   * Package dependencies: fvwm py37-qt5, py37-yaml, py37-psutil, ImageMagick, xdotool, dunst, stalonetray, qt5-style-plugins, sudo, gsed, ast-ksh
+   * Depending on display manager used or not used, $HOME/.xsession or $HOME/.xinitrc must be used to exec NsCDE. If sddm or some similar modern display manager is used with NsCDE xsession file installed, this will not be necessary.
+
+* DragonFly BSD:
+   * stalonetray xdotool xsettingsd dunst py37-qt5 qt5ct qt5-style-plugins git py37-yaml py37-psutil py37-xdg xterm-359 ImageMagick7 ast-ksh fvwm python3 gsed sudo
+   * Depending on display manager used or not used, $HOME/.xsession or $HOME/.xinitrc must be used to exec NsCDE. If sddm or some similar modern display manager is used with NsCDE xsession file installed, this will not be necessary.
+
+* OpenIndiana / Ilummos / Solaris / SunOS:
+   * See special section for this UNIX system couple Q/A blocks above
 
 ***
 
@@ -160,14 +186,6 @@ After that, you should be able to install NsCDE. Front panel clock and colorpick
 `InfoStoreAdd volumectrl pavucontrol-qt`\
 `InfoStoreAdd xrandr arandr`\
 `InfoStoreAdd calculator kcalc`
-
-***
-
-**Q: What is wsmcolored infostore variable?**
-
-**A:** Some versions of the NsCDE in 8-color theme mode have additional colorization around Workspace Manager. This is not very common, but those who used to work on such systems have a chance to turn this on. It is off by default.
-
-`InfoStoreAdd wsmcolored 1`
 
 ***
 
