@@ -349,6 +349,18 @@ Logout and login again.
 
 ***
 
+**Q: When I call the programs from the menu which requires root permission, they do not start at all.**
+
+**A:** For X programs which need to be started as root, GUI authentication agent must be started. This is usually `gnome-authentication-agent-1` which can be found in /usr/lib, /usr/libexec or some of it's subdirectories. Use your session scripts, or `~/.NsCDE/NsCDE-Init.conf` or `~/.NsCDE/Xset.conf` to start this or equivalent authentication agent like this when you log in into NsCDE session:
+
+`Exec exec /usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1 &`
+
+or
+
+`/usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1 &`
+
+***
+
 ## Tips and tricks
 
 **Q: What is window geometry management in NsCDE?**
