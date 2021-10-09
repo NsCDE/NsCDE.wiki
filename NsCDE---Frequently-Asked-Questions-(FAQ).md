@@ -351,13 +351,16 @@ Logout and login again.
 
 **Q: When I call the programs from the menu which requires root permission, they do not start at all.**
 
-**A:** For X programs which need to be started as root, GUI authentication agent must be started. This is usually `gnome-authentication-agent-1` which can be found in /usr/lib, /usr/libexec or some of it's subdirectories. Use your session scripts, or `~/.NsCDE/NsCDE-Init.conf` or `~/.NsCDE/Xset.conf` to start this or equivalent authentication agent like this when you log in into NsCDE session:
+**A:** It seems that f_PolkitAgent function cannot find any known PolicyKit authentication agent. You should set `$[infostore.polkit.agent]` in the ~/.NsCDE/NsCDE.conf. Non-existent, but possible weird PATH example:
+```
+InfoStoreAdd polkit.agent /usr/local/libexec/mate/polkit-mate-authentication-agent-1
+```
 
-`Exec exec /usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1 &`
+***
 
-or
+**Q: VirtualBox management GUI interface displays white text on white backgound under some CDE color palettes.**
 
-`/usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1 &`
+**A:** This is a known problem. Not only for NsCDE GTK/QT theme component. See [original report](https://www.virtualbox.org/ticket/18258) and issue [#57](https://github.com/NsCDE/NsCDE/issues/57) how to workaround it.
 
 ***
 
